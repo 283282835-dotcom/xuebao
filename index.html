@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8f4">
+  <meta name="description" content="记录每天的排便和用药情况">
+  <link rel="manifest" href="manifest.json">
+  <title>雪宝 · 排便记录</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif;color:#26352e;background:#f4f8f4;font-synthesis:none;font-optical-sizing:auto}*{box-sizing:border-box}body{margin:0;padding:0 0 calc(30px + env(safe-area-inset-bottom));background:linear-gradient(160deg,#f8fbf7,#eef5ef);min-height:100vh}.wrap{max-width:680px;margin:auto;padding:18px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 20px}.brand{font-size:14px;color:#6b7c70}.brand strong{display:block;color:#30483a;font-size:24px;letter-spacing:.2px}.datebox{background:#fff;border:1px solid #e5ece5;border-radius:16px;padding:8px 10px;color:#43564a;font:inherit}.card{background:#fff;border:1px solid #e7eee7;border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 18px #27492c08}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}h2{font-size:17px;margin:0;color:#2d4335}.count{font-size:12px;color:#819086}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:#718076}input,select,textarea{width:100%;border:1px solid #e2eae2;background:#fbfdfb;border-radius:12px;padding:11px 12px;font:inherit;color:#304038;outline:none;min-height:44px}input:focus,select:focus,textarea:focus{border-color:#83b28a;box-shadow:0 0 0 3px #83b28a22}textarea{resize:vertical;min-height:72px}.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 16px;font:600 14px inherit;cursor:pointer}.primary{background:#4e8b5b;color:white;width:100%;margin-top:13px;min-height:46px}.secondary{background:#eef6ef;color:#47734f}.danger{background:#fff1ee;color:#b45343;padding:8px 10px;font-size:12px}.items{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f7faf7;border-radius:14px;padding:12px}.item strong{display:block;font-size:14px;color:#354a3b}.item small{display:block;color:#829086;margin-top:4px;font-size:12px}.empty{text-align:center;color:#95a198;font-size:13px;padding:15px}.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{background:#edf5ee;border-radius:99px;padding:7px 11px;font-size:12px;color:#52715a}.footer{display:flex;gap:9px;margin-top:4px}.footer button{flex:1}.hint{font-size:11px;color:#96a198;line-height:1.6;margin:12px 3px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#31483a;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}.date-title{font-size:13px;color:#849187;margin-top:3px}
+    @media(max-width:380px){.wrap{padding-left:12px;padding-right:12px}.card{padding:15px}.grid{gap:9px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><div class="brand"><strong>雪宝的每日记录</strong><span>一点一点，了解肚肚的小规律 🌿</span></div><input class="datebox" id="date" type="date" aria-label="选择日期"></header>
+  <section class="card"><div class="cardhead"><h2>💩 排便记录</h2><span class="count" id="stool-count">0 次</span></div>
+    <div class="grid">
+      <div class="field"><label for="stool-time">时间</label><input id="stool-time" type="time"></div>
+      <div class="field"><label for="stool-form">性状</label><select id="stool-form"><option value="">请选择</option><option>偏硬 / 干燥</option><option>成形 / 正常</option><option>偏软</option><option>稀便</option><option>水样</option></select></div>
+      <div class="field"><label for="stool-color">颜色</label><select id="stool-color"><option value="">请选择</option><option>棕色</option><option>浅棕色</option><option>绿色</option><option>黄色</option><option>其他</option></select></div>
+      <div class="field"><label for="stool-amount">大致量</label><select id="stool-amount"><option value="">请选择</option><option>少量</option><option>一般</option><option>较多</option></select></div>
+      <div class="field full"><label for="stool-note">备注（如费力、腹痛等）</label><input id="stool-note" placeholder="选填"></div>
+    </div><button class="primary" id="add-stool">记录这次排便</button>
+    <div class="summary" id="stool-summary"></div><div class="items" id="stool-list"></div>
+  </section>
+  <section class="card"><div class="cardhead"><h2>💊 今日用药</h2><span class="count" id="med-count">0 次</span></div>
+    <div class="grid">
+      <div class="field"><label for="med-name">药品名称</label><input id="med-name" placeholder="按药盒填写"></div>
+      <div class="field"><label for="med-time">服用时间</label><input id="med-time" type="time"></div>
+      <div class="field"><label for="med-dose">剂量</label><input id="med-dose" inputmode="decimal" placeholder="例如 5"></div>
+      <div class="field"><label for="med-unit">单位</label><select id="med-unit"><option>毫升</option><option>毫克</option><option>片</option><option>包</option><option>滴</option><option>其他</option></select></div>
+      <div class="field full"><label for="med-note">备注</label><input id="med-note" placeholder="例如饭后、实际服用情况"></div>
+    </div><button class="primary" id="add-med">记录一次用药</button><div class="items" id="med-list"></div>
+    <p class="hint">剂量请按医生医嘱或药品说明记录。本工具只做记录，不提供用药建议。</p>
+  </section>
+  <section class="footer"><button class="secondary" id="export">导出记录 CSV</button><button class="secondary" id="install" hidden>安装到手机</button></section>
+  <p class="hint">记录仅保存在当前浏览器中。清理浏览器数据或更换手机前，请先导出备份。</p>
+</main><div class="toast" id="toast"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), today=()=>new Date().toLocaleDateString('sv-SE');
+ const storeKey='xuebao-poop-log-v1'; let data={};
+ try{data=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+ const save=()=>localStorage.setItem(storeKey,JSON.stringify(data));
+ const day=()=>{const d=$('date').value; data[d]??={stools:[],meds:[]}; return data[d]};
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const toast=s=>{const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+ function render(){const d=day();$('stool-count').textContent=`${d.stools.length} 次`;$('med-count').textContent=`${d.meds.length} 次`;
+  $('stool-list').innerHTML=d.stools.length?d.stools.map((x,i)=>`<div class="item"><div><strong>${esc(x.time)} · ${esc(x.form||'未填写性状')}</strong><small>${[x.color,x.amount,x.note].filter(Boolean).map(esc).join(' · ')||'无备注'}</small></div><button class="danger" data-del="stools" data-i="${i}">删除</button></div>`).join(''):'<div class="empty">还没有排便记录</div>';
+  $('med-list').innerHTML=d.meds.length?d.meds.map((x,i)=>`<div class="item"><div><strong>${esc(x.time)} · ${esc(x.name)}　${esc(x.dose)} ${esc(x.unit)}</strong><small>${esc(x.note||'')}</small></div><button class="danger" data-del="meds" data-i="${i}">删除</button></div>`).join(''):'<div class="empty">还没有用药记录</div>';
+  const forms=d.stools.map(x=>x.form).filter(Boolean);$('stool-summary').innerHTML=forms.length?`<span class="pill">今日 ${forms.length} 次</span><span class="pill">${esc([...new Set(forms)].join(' · '))}</span>`:'';
+ }
+ $('date').value=today();$('stool-time').value=new Date().toTimeString().slice(0,5);$('med-time').value=new Date().toTimeString().slice(0,5);render();$('date').addEventListener('change',render);
+ $('add-stool').onclick=()=>{const d=day();d.stools.push({time:$('stool-time').value,form:$('stool-form').value,color:$('stool-color').value,amount:$('stool-amount').value,note:$('stool-note').value.trim()});save();$('stool-note').value='';render();toast('排便已记录')};
+ $('add-med').onclick=()=>{const name=$('med-name').value.trim(),dose=$('med-dose').value.trim();if(!name||!dose){toast('请填写药品名称和剂量');return}const d=day();d.meds.push({name,dose,unit:$('med-unit').value,time:$('med-time').value,note:$('med-note').value.trim()});save();$('med-note').value='';render();toast('用药已记录')};
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const d=day();d[b.dataset.del].splice(Number(b.dataset.i),1);save();render();toast('已删除')});
+ $('export').onclick=()=>{const rows=[['日期','类型','时间','性状','颜色','大致量','药品','剂量','单位','备注']];Object.keys(data).sort().forEach(date=>{const d=data[date];d.stools.forEach(x=>rows.push([date,'排便',x.time,x.form,x.color,x.amount,'','','',x.note]));d.meds.forEach(x=>rows.push([date,'用药',x.time,'','','',x.name,x.dose,x.unit,x.note]))});if(rows.length===1){toast('目前没有可导出的记录');return}const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='雪宝排便与用药记录.csv';a.click();URL.revokeObjectURL(a.href)};
+ let installPrompt;$('install').onclick=async()=>{if(installPrompt){installPrompt.prompt();installPrompt=null;$('install').hidden=true}};window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body></html>
